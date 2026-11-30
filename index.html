@@ -39,6 +39,38 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 .vc { --vc-accent: var(--cds-chart-reference); --vc-bad: var(--cds-chart-status-critical); font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
+.vc [hidden] { display: none !important; }
+.vc-page { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
+.vc-nav { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: var(--cds-gap-md); padding: 8px 10px; border: 1px solid var(--color-border-line); border-radius: calc(var(--cds-radius) * 1.5); background: color-mix(in srgb, var(--color-panel) 88%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); min-width: 0; }
+.vc-brand { all: unset; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; padding: 4px 6px; border-radius: var(--cds-radius); flex: none; }
+.vc-brand:focus-visible, .vc-navlink:focus-visible, .vc-view:focus-visible { outline: 2px solid var(--vc-accent); outline-offset: 2px; }
+.vc-logo { display: inline-flex; align-items: flex-end; gap: 2px; width: 22px; height: 22px; padding: 3px; border-radius: 6px; background: var(--vc-accent); box-sizing: border-box; }
+.vc-logo i { flex: 1; background: #fff; border-radius: 1px; }
+.vc-logo i:nth-child(1) { height: 45%; } .vc-logo i:nth-child(2) { height: 85%; } .vc-logo i:nth-child(3) { height: 62%; }
+.vc-brandtx { font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-body); white-space: nowrap; }
+.vc-navlinks { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; min-width: 0; margin-left: auto; }
+.vc-navlinks::-webkit-scrollbar { display: none; }
+.vc-navlink { font: inherit; font-size: var(--cds-font-size-caption); white-space: nowrap; padding: 7px 12px; border-radius: 999px; border: 0; background-color: transparent; color: var(--color-fg-muted); cursor: pointer; }
+.vc-navlink:hover { color: var(--color-fg); background-color: color-mix(in srgb, var(--color-fg) 6%, transparent); }
+.vc-navlink[aria-current="page"] { color: var(--vc-accent); background-color: color-mix(in srgb, var(--vc-accent) 12%, transparent); font-weight: var(--cds-font-weight-medium); }
+@media (max-width: 560px) { .vc-brandtx { display: none; } }
+.vc-home .vc-lede { margin-top: var(--cds-gap-sm); }
+.vc-views { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: var(--cds-gap-md); }
+.vc-view { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: var(--cds-gap-sm); padding: var(--cds-pad-lg); border: 1px solid var(--color-border-line); border-radius: calc(var(--cds-radius) * 1.5); background: var(--color-panel); color: var(--color-fg); font-family: var(--font-anthropic-sans); }
+@media (prefers-reduced-motion: no-preference) { .vc-view { transition: transform .15s var(--cds-ease-out, ease-out), box-shadow .15s, border-color .15s; } }
+.vc-view:hover { border-color: var(--vc-accent); box-shadow: var(--cds-shadow-popover); transform: translateY(-2px); }
+.vc-view-art { display: flex; align-items: flex-end; gap: 6px; height: 64px; padding: 10px 12px; border-radius: var(--cds-radius); background: linear-gradient(135deg, color-mix(in srgb, var(--vc-accent) 16%, transparent), color-mix(in srgb, var(--vc-bad) 12%, transparent)); }
+.vc-view-art i { flex: 1; border-radius: 3px 3px 1px 1px; background: var(--vc-accent); opacity: .85; }
+.vc-view-art i:nth-child(2n) { background: var(--vc-bad); }
+.vc-view-tag { font-size: 11px; font-weight: var(--cds-font-weight-medium); text-transform: uppercase; letter-spacing: .06em; color: var(--vc-accent); margin-top: var(--cds-gap-xs); }
+.vc-view-title { font-family: var(--font-anthropic-serif); font-size: 22px; line-height: 1.2; }
+.vc-view-desc { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.5; }
+.vc-view-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--cds-gap-sm); padding: var(--cds-gap-sm) 0; border-top: 1px solid var(--color-border-line); border-bottom: 1px solid var(--color-border-line); margin-top: var(--cds-gap-xs); }
+.vc-view-kpis > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.vc-view-kpis small { font-size: 11px; color: var(--color-fg-muted); }
+.vc-view-kpis b { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vc-view-go { font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--vc-accent); }
+@media print { .vc-nav { display: none; } }
 .vc-hero { position: relative; overflow: hidden; border-radius: calc(var(--cds-radius) * 1.5); padding: var(--cds-pad-xl, 28px) var(--cds-pad-lg); border: 1px solid var(--color-border-line);
   background:
     radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--vc-accent) 22%, transparent) 0%, transparent 55%),
@@ -156,7 +188,7 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
   function render() {
     clear();
     onDatas.forEach((fn) => fn());
-    draws.forEach(([name, fn]) => document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => { try { fn(el); } catch (e) { console.error(name, e); } }));
+    draws.forEach(([name, fn]) => document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => { if (el.closest('[hidden]')) return; try { fn(el); } catch (e) { console.error(name, e); } }));
   }
   window.dash = {
     colors: ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)', 'var(--s5)'],
@@ -176,7 +208,10 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
       return { status: 'error', data: [] };
     },
     render,
+    setLink(n) { try { history.replaceState(null, '', '#' + n); } catch (e) {} },
   };
+  let mt;
+  new MutationObserver(() => { clearTimeout(mt); mt = setTimeout(render, 0); }).observe(document.documentElement, { attributes: true, attributeFilter: ['hidden'], subtree: true });
   let w = window.innerWidth, t;
   window.addEventListener('resize', () => { if (window.innerWidth === w) return; w = window.innerWidth; clearTimeout(t); t = setTimeout(render, 150); });
 })();
@@ -189,6 +224,41 @@ dash.source('titulos', [{"anio":"2025","editor":"EDITORIAL SALVAT SL","tipo":"Co
 
 
 <div class="vc">
+  <nav class="vc-nav" id="menu-principal" aria-label="Menú principal">
+    <button type="button" class="vc-brand" data-nav="inicio" aria-label="Ir al inicio">
+      <span class="vc-logo" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="vc-brandtx">Estado de cuenta editor</span>
+    </button>
+    <div class="vc-navlinks" role="list">
+      <button type="button" class="vc-navlink" role="listitem" data-nav="inicio">Inicio</button>
+      <button type="button" class="vc-navlink" role="listitem" data-nav="venta-canal">Venta, devolución y margen por canal</button>
+    </div>
+  </nav>
+
+  <section class="vc-page" id="inicio" data-page aria-labelledby="inicio-titulo">
+    <header class="vc-hero vc-home">
+      <p class="vc-eyebrow">Menú principal</p>
+      <h1 class="vc-title" id="inicio-titulo">Estado de cuenta editor</h1>
+      <p class="vc-lede">Elige una vista para consultar. Datos extraídos de SQL Server el 30 de noviembre de 2026.</p>
+      <p class="vc-sub">Datos de circulación de <span data-draw="h_desde" data-source="inicio" data-field="desde" data-row="0">—</span> a <span data-draw="h_hasta" data-source="inicio" data-field="hasta" data-row="0">—</span></p>
+    </header>
+    <div class="vc-views" id="vistas">
+      <button type="button" class="vc-view" data-nav="venta-canal" id="vista-venta-canal">
+        <span class="vc-view-art" aria-hidden="true"><i style="height: 38%"></i><i style="height: 72%"></i><i style="height: 54%"></i><i style="height: 90%"></i><i style="height: 64%"></i></span>
+        <span class="vc-view-tag">Comercial</span>
+        <span class="vc-view-title">Venta, devolución y margen por canal</span>
+        <span class="vc-view-desc">Venta, margen y devolución de LC, VOC, INT, SUC y Ecommerce; contraste anual, venta mensual y títulos con más venta.</span>
+        <span class="vc-view-kpis">
+          <span><small>Venta</small><b class="dash-skeleton" data-draw="h_venta" data-source="inicio" data-field="venta" data-row="0">—</b></span>
+          <span><small>Margen</small><b class="dash-skeleton" data-draw="h_margen" data-source="inicio" data-field="margen_pct" data-row="0">—</b></span>
+          <span><small>Devolución</small><b class="dash-skeleton" data-draw="h_dev" data-source="inicio" data-field="dev_pct" data-row="0">—</b></span>
+        </span>
+        <span class="vc-view-go">Abrir vista →</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="vc-page" id="venta-canal" data-page hidden aria-label="Venta, devolución y margen por canal">
   <header class="vc-hero" id="encabezado">
     <p class="vc-eyebrow">Estado de cuenta editor · datos al 30 nov 2026</p>
     <h1 class="vc-title">Venta, devolución y margen por canal</h1>
@@ -355,6 +425,7 @@ dash.source('titulos', [{"anio":"2025","editor":"EDITORIAL SALVAT SL","tipo":"Co
       <li>Ecommerce tiene venta pero no registra envío, colocación ni devolución, así que no entra en las tasas de devolución.</li>
     </ul>
   </details>
+  </section>
 </div>
 
 <script>
@@ -389,6 +460,21 @@ window.VC = (function () {
 })();
 </script>
 <script>
+dash.calc('inicio', {
+  title: 'Resumen para el menú principal',
+  description: 'Venta, margen y devolución totales sin filtros, y el rango de meses de circulación.',
+  inputs: ['ventas'],
+  fn: (ventas) => {
+    let venta = 0, margen = 0, colocado = 0, devolucion = 0, desde = null, hasta = null;
+    for (const r of ventas) {
+      venta += +r.venta || 0; margen += +r.margen || 0; colocado += +r.colocado || 0; devolucion += +r.devolucion || 0;
+      if (!desde || r.mes < desde) desde = r.mes;
+      if (!hasta || r.mes > hasta) hasta = r.mes;
+    }
+    return [{ venta, margen, margen_pct: venta ? margen / venta : null, dev_pct: colocado ? devolucion / colocado : null, desde, hasta }];
+  },
+});
+
 dash.calc('resumen', {
   title: 'Resumen con los filtros actuales',
   description: 'Totales de venta, margen y devolución de todos los canales, con el editor, tipo y año elegidos.',
@@ -551,6 +637,45 @@ dash.calc('top_titulos', {
   const DUR = 700;
   const unskel = (el, st) => { if (st !== 'loading') el.classList.remove('dash-skeleton'); };
 
+  // Main menu: one page shown at a time
+  const PAGES = () => [...document.querySelectorAll('[data-page]')];
+  function show(id, fromUser) {
+    const pages = PAGES();
+    if (!pages.length) return;
+    const target = pages.find((p) => p.id === id) || pages[0];
+    pages.forEach((p) => { p.hidden = p !== target; });
+    document.querySelectorAll('[data-nav]').forEach((b) => {
+      if (b.classList.contains('vc-navlink')) { if (b.dataset.nav === target.id) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+    });
+    if (typeof dash.setLink === 'function') dash.setLink(target.id);
+    if (fromUser) {
+      const nav = document.querySelector('.vc-nav');
+      if (nav && nav.getBoundingClientRect().top < 0) nav.scrollIntoView({ block: 'start' });
+    }
+  }
+  document.querySelectorAll('[data-nav]').forEach((b) => b.addEventListener('click', (ev) => { ev.preventDefault(); show(b.dataset.nav, true); }));
+  const startId = (location.hash || '').slice(1);
+  show(PAGES().some((p) => p.id === startId) ? startId : 'inicio', false);
+  let shownBeforePrint = null;
+  window.addEventListener('beforeprint', () => {
+    if (shownBeforePrint) return;
+    const cur = PAGES().find((p) => !p.hidden);
+    shownBeforePrint = cur ? cur.id : 'inicio';
+    PAGES().forEach((p) => { p.hidden = p.id === 'inicio'; p.style.breakBefore = 'page'; });
+  });
+  window.addEventListener('afterprint', () => {
+    if (!shownBeforePrint) return;
+    PAGES().forEach((p) => { p.style.breakBefore = ''; });
+    show(shownBeforePrint, false); shownBeforePrint = null;
+  });
+
+  const htxt = (name, field, fmt) => dash.draw(name, (el) => {
+    const d = dash.data('inicio');
+    unskel(el, d.status);
+    const r = d.status === 'ok' && d.data && d.data[0];
+    el.textContent = r && r[field] != null ? fmt(r[field]) : (d.status === 'error' ? 'No cargó' : '—');
+  });
+
   // Filters
   document.querySelectorAll('#f_tipo').forEach((sel) => {
     sel.addEventListener('change', () => dash.setParams({ tipo: sel.value || null }));
@@ -617,6 +742,11 @@ dash.calc('top_titulos', {
   txt('k_col', 'colocado', V.units);
   txt('k_dev', 'dev_pct', V.pct);
   txt('k_devu', 'devolucion', V.units);
+  htxt('h_venta', 'venta', V.money);
+  htxt('h_margen', 'margen_pct', V.pct);
+  htxt('h_dev', 'dev_pct', V.pct);
+  htxt('h_desde', 'desde', V.mesLargo);
+  htxt('h_hasta', 'hasta', V.mesLargo);
 
   const meter = (name, f) => dash.draw(name, (el) => {
     const d = dash.data('resumen');
