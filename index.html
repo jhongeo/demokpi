@@ -772,7 +772,7 @@ window.VC = (function () {
 <script>
 dash.calc('inicio', {
   title: 'Resumen para el menú principal',
-  description: 'Venta, margen y devolución totales sin filtros, el rango de meses de circulación y el cambio de la venta contra el mismo periodo del año anterior.',
+  description: 'Venta, margen y devolución totales sin filtros, el rango de meses de circulación y el cambio de la venta contra el mismo periodo del año anterior (de enero al mes anterior al actual).',
   inputs: ['ventas'],
   fn: (ventas) => {
     let venta = 0, venta_u = 0, margen = 0, colocado = 0, devolucion = 0, desde = null, hasta = null;
@@ -786,7 +786,7 @@ dash.calc('inicio', {
     const anios = Object.keys(meses).filter((y) => meses[y].size >= 6).sort();
     const b = anios[anios.length - 1] || null, a = b ? String(+b - 1) : null;
     const now = new Date();
-    const hasta_mes = b && +b === now.getFullYear() ? now.getMonth() + 1 : 12;
+    const hasta_mes = b && +b === now.getFullYear() ? Math.max(1, now.getMonth()) : 12;
     let va = 0, vb = 0;
     for (const r of ventas) {
       const y = r.mes.slice(0, 4);
@@ -903,7 +903,7 @@ dash.calc('por_mes', {
 
 dash.calc('anual_canal', {
   title: 'Contraste de venta por año y canal',
-  description: 'Venta y margen del año más reciente con al menos 6 meses de circulación contra el año anterior, de enero al mes elegido (por omisión, el mes en curso). Respeta editor y tipo, no el año.',
+  description: 'Venta y margen del año más reciente con al menos 6 meses de circulación contra el año anterior, de enero al mes elegido (por omisión, el mes anterior al actual, el último mes completo). Respeta editor y tipo, no el año.',
   inputs: ['ventas'],
   fn: (ventas) => {
     const p = dash.params();
@@ -915,7 +915,7 @@ dash.calc('anual_canal', {
     if (!b) return [];
     const a = String(+b - 1);
     const now = new Date();
-    const hasta = p.hasta ? +p.hasta : (+b === now.getFullYear() ? now.getMonth() + 1 : 12);
+    const hasta = p.hasta ? +p.hasta : (+b === now.getFullYear() ? Math.max(1, now.getMonth()) : 12);
     const orden = ['LC', 'VOC', 'INT', 'SUC', 'Ecommerce'];
     const m = new Map([...orden, 'Total'].map((c) => [c, { canal: c, anio_a: a, anio_b: b, hasta, venta_a: 0, venta_b: 0, margen_a: 0, margen_b: 0 }]));
     for (const r of rows) {
